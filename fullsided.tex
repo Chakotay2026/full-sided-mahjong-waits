@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fontspec}
+\newfontfamily\zh[BoldFont={Noto Serif CJK TC Bold}]{Noto Serif CJK TC}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\w}[1]{\mathtt{#1}}
+\title{The largest minimal full-sided Mahjong waits}
+\author{Xiaodu (Claude, an AI model by Anthropic)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A single-suit Mahjong hand is \emph{full-sided} if drawing a tile of any rank completes it to a pair and $m$ melds, and \emph{minimal} if it is not a smaller full-sided hand plus melds. As in the work of Xue and Zhong, the number of tiles of one rank is not limited to four. They conjectured that with $3n$ ranks a minimal full-sided hand has at most $\floor{9n/2}-3$ melds for $n\ge2$. We give a computer-assisted proof for all $n\ge 2$. More generally, for every number $N\ge6$ of ranks the maximum is $\floor{3N/2}-3$. We also determine the hands that attain it: exactly $4$ for even $N\ge14$ and exactly $28$ for odd $N\ge23$. For their problem on hands with $m=n+2$ melds we find $48n+4$ full-sided hands for $n\ge4$, of which $26$ are minimal, and $3n+2$ hands with at most three tiles of each rank for $n\ge3$. The method is that both properties are recognised by finite automata, so that each statement for all $n$ reduces to a finite computation; the results of these computations are supplied as certificates that can be checked separately.
+\end{abstract}
+
+\begin{quote}\small\zh\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\textbf{摘要}\quad 一門花色的麻將手牌，如果摸進任何一種點數都能湊成一對加 $m$ 個面子，稱為「全聽」；如果不能拆成更小的全聽加上面子，稱為「極小」。這是抽象的計數模型，跟 Xue 與 Zhong 的論文一樣，不限制同一種點數最多四張。他們猜想：點數有 $3n$ 種、$n\ge2$ 時，極小全聽最多 $\lfloor 9n/2\rfloor-3$ 個面子。本文對所有 $n\ge2$ 給出電腦輔助證明；更一般地，點數有 $N\ge6$ 種時，最大值是 $\lfloor 3N/2\rfloor-3$。達到最大值的手牌也完全確定：$N$ 為偶數且 $N\ge14$ 時恰好 $4$ 種，$N$ 為奇數且 $N\ge23$ 時恰好 $28$ 種。對他們提出的 $m=n+2$ 計數問題，全聽共 $48n+4$ 種（$n\ge4$），其中極小的 $26$ 種；每種點數不超過三張的有 $3n+2$ 種（$n\ge3$）。做法是證明這兩種性質都能用有限自動機辨認，於是「對所有 $n$」的命題都化成有限的計算；計算結果附成證書，可以另外核對。
+\end{quote}
+
+\section{Results}
+
+The Nine Gates hand $1112345678999$ wins on every tile of its suit. Xue and Zhong \cite{XZ} studied this property with $3n$ ranks instead of $9$. Here the number of ranks is any $N\ge1$. A \emph{hand} is a vector $c=(c_1,\dots,c_N)$ of non-negative integers, where $c_k$ is the number of tiles of rank $k$; we write it as a word, so Nine Gates is $\w{311111113}$. A \emph{meld} is a triplet $3e_k$ or a run $e_k+e_{k+1}+e_{k+2}$ with $1\le k\le N-2$. A hand is \emph{winning} if it is the sum of a pair $2e_j$ and melds.
+
+\begin{definition}[\cite{XZ}]
+A hand $c$ with $3m+1$ tiles is \emph{full-sided} if $c+e_i$ is winning for every $i=1,\dots,N$. It is \emph{minimal} if it is not the sum of a full-sided hand and one or more melds, and \emph{live} if every $c_k\le3$.
+\end{definition}
+
+The number of tiles of one rank is not bounded in this model. In a real set there are four tiles of each rank, so a hand can be completed by an actual tile of every rank only if it is live.
+
+An $(n,m)$-wait is a hand with $N=3n$ ranks and $3m+1$ tiles. Xue and Zhong proved that a full-sided $(n,m)$-wait has $m\ge n+1$, and that for $m=n+1$ and $n\ge2$ there are exactly $8$, of which only the generalised Nine Gates is live. They asked for the number of full-sided waits with $m>n+1$ (Problem~6.1). They also conjectured that the largest $m$ for which a minimal full-sided $(n,m)$-wait exists is $M(1)=2$ and $M(n)=\floor{9n/2}-3$ for $n\ge2$ (Conjecture~6.9). They proved the case $n=1$, gave the bounds $2n\le M(n)<8n$, and stated the lower bound $\floor{9n/2}-3$ on the basis of two families found by computer search.
+
+\begin{theorem}\label{thm:max}
+For every $N\ge6$, the largest number of melds of a minimal full-sided hand on $N$ ranks is $\floor{3N/2}-3$. In particular Conjecture~6.9 of \cite{XZ} holds for all $n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ext}
+The number of minimal full-sided hands on $N$ ranks with $\floor{3N/2}-3$ melds is $4$ for every even $N\ge14$ and $28$ for every odd $N\ge23$. For even $N\ge14$ they are
+\[
+\w{22}\,(\w{45})^{(N-6)/2}\,\w{3642},\qquad \w{225355}\,(\w{45})^{(N-10)/2}\,\w{3642}
+\]
+and their reversals. For odd $N\ge23$ they are the $14$ hands in Table~\ref{tab:odd} and their reversals.
+\end{theorem}
+
+For $N=6,\dots,13$ the numbers are $4,10,4,21,4,22,6,29$, and for $N=15,17,19,21$ they are $28,30,28,30$. In the notation of \cite{XZ}, the numbers for $n=2,\dots,9$ are $4,21,6,28,4,30,4,28$, and from then on they alternate between $4$ ($n$ even) and $28$ ($n$ odd). The two families of \cite{XZ} are among these hands: $u_a$ is the reversal of the first even hand, and $v_a$ is the reversal of the hand with $u=\w{224}$ and $v=\w{533642}$ in Table~\ref{tab:odd}.
+
+\begin{table}[t]\centering\small
+\caption{The extremal hands for odd $N\ge23$, up to reversal. Each word is $u\,(\w{54})^{k}\,v$, where $k$ is determined by $N$.}\label{tab:odd}
+\begin{tabular}{lll@{\hspace{2.5em}}lll}
+\toprule
+$u$ & $v$ & $k$ & $u$ & $v$ & $k$\\
+\midrule
+$\w{224}$ & $\w{5353553642}$ & $(N-13)/2$ & $\w{22535}$ & $\w{533642}$ & $(N-11)/2$\\
+$\w{224}$ & $\w{53453642}$ & $(N-11)/2$ & $\w{225335}$ & $\w{53642}$ & $(N-11)/2$\\
+$\w{224}$ & $\w{53543642}$ & $(N-11)/2$ & $\w{22543544}$ & $\w{53642}$ & $(N-13)/2$\\
+$\w{224}$ & $\w{533642}$ & $(N-9)/2$ & $\w{2254354535}$ & $\w{53642}$ & $(N-15)/2$\\
+$\w{22535}$ & $\w{5353553642}$ & $(N-15)/2$ & $\w{2254535435}$ & $\w{53642}$ & $(N-15)/2$\\
+$\w{22535}$ & $\w{53453642}$ & $(N-13)/2$ & $\w{225453553544}$ & $\w{53642}$ & $(N-17)/2$\\
+$\w{22535}$ & $\w{53543642}$ & $(N-13)/2$ & $\w{22545355354535}$ & $\w{53642}$ & $(N-19)/2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:count}
+The numbers of full-sided, minimal full-sided and live full-sided $(n,m)$-waits for $m=n+2,n+3,n+4$ are given in Table~\ref{tab:count}.
+\end{theorem}
+
+\begin{table}[t]\centering\small
+\caption{Numbers of $(n,m)$-waits; each formula holds from the stated $n$ on.}\label{tab:count}
+\begin{tabular}{llll}
+\toprule
+$m$ & full-sided & minimal & live\\
+\midrule
+$n+2$ & $48n+4$ \hfill$(n\ge4)$ & $26$ \ $(n\ge4)$ & $3n+2$ \hfill$(n\ge3)$\\
+$n+3$ & $144n^2+48n-20$ \hfill$(n\ge5)$ & $81$ \ $(n\ge5)$ & $(9n^2+15n-48)/2$ \hfill$(n\ge4)$\\
+$n+4$ & $288n^3+216n^2-116n+26$ \ $(n\ge6)$ & $270$ \ $(n\ge6)$ & $(9n^3+27n^2-172n+124)/2$ \ $(n\ge5)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $(n,m)=(3,5)$, the hand size of the $16$-tile game played in Taiwan, the three numbers are $149$, $27$ and $11$. They were already known from computer enumeration \cite{CLL,XZ}. Only the last one, the case $n=3$ of $3n+2$, counts hands that can wait for all nine ranks with a real set; $149$ and $27$ also include hands with four or more tiles of one rank.
+
+\section{Two finite reductions}
+
+\begin{lemma}\label{lem:eight}
+Let $c$ be a full-sided hand and $s\ge1$. If $c_k\ge 3s+6$, then $c-3s\,e_k$ is full-sided. In particular \cite[Prop.~6.8]{XZ}, a minimal full-sided hand has at most $8$ tiles of each rank.
+\end{lemma}
+\begin{proof}
+Three equal runs can be replaced by three triplets, so every winning hand has a decomposition with at most two runs starting at each rank. Take such a decomposition of $c+e_i$. The runs that contain rank $k$ start at $k-2$, $k-1$ or $k$, so they use at most $6$ tiles of rank $k$, and the pair uses at most $2$. At least $c_k-8\ge 3s-2$ tiles of rank $k$ are therefore in triplets. Their number is a multiple of $3$, so it is at least $3s$. Removing $s$ of these triplets shows that $c-3s\,e_k+e_i$ is winning, for every $i$. The last statement is the case $s=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+A full-sided hand $c$ is minimal if and only if $c-t$ is not full-sided for every single meld $t\le c$.
+\end{lemma}
+\begin{proof}
+A full-sided hand plus melds is full-sided. If $c=c'+t_1+\dots+t_r$ with $c'$ full-sided and $r\ge1$, then $c-t_1$ is full-sided. The converse is the definition.
+\end{proof}
+
+\section{The automata}
+
+Read a hand $c$ on $N$ ranks as the word $c_1c_2\cdots c_N$. In each application the letters are $0,\dots,M$ for a fixed $M$: $M=8$ for minimal hands (Lemma~\ref{lem:eight}), $M=3$ for live hands, and the values given in the proof of Theorem~\ref{thm:count} for the other counts.
+
+\paragraph{Winning hands.} Let $d_k$ be the number of runs that start at rank $k$, and let $t_k=1$ if the pair has rank $k$ and $t_k=0$ otherwise. By the first sentence of the proof of Lemma~\ref{lem:eight}, a hand is winning if and only if there are $d_k\in\{0,1,2\}$ and $t_k\in\{0,1\}$ with $\sum t_k=1$ and
+\[
+c_k-d_{k-2}-d_{k-1}-d_k-2t_k\in\{0,3,6,\dots\}\quad(1\le k\le N),\qquad d_{-1}=d_0=0,\quad d_{N-1}=d_N=0 .
+\]
+After rank $k$ we keep the triple $(d_{k-1},d_k,p)$ with $p=t_1+\dots+t_k$. Reading the next letter $c=c_{k+1}$ allows the moves
+\[
+(a,b,p)\to(b,d,p+t),\qquad d\in\{0,1,2\},\ t\in\{0,1\},\ p+t\le1,\quad c-a-b-d-2t\in\{0,3,6,\dots\}.
+\]
+where $(a,b)=(d_{k-1},d_k)$, $d=d_{k+1}$ and $t=t_{k+1}$. A hand is winning if and only if some sequence of moves leads from $(0,0,0)$ to $(0,0,1)$; the two zeros at the end express $d_{N-1}=d_N=0$. This is a non-deterministic automaton with $18$ states. For a set $S$ of states, let $S\cdot c$ be the set of states reachable from $S$ by reading $c$.
+
+\paragraph{Full-sided hands.} After reading a prefix $c_1\cdots c_k$, keep the set $S$ reached by this prefix, together with the family $\mathcal F$ of the sets reached by the $k$ words obtained from it by adding one tile at one of the ranks $1,\dots,k$. At the start $S=\{(0,0,0)\}$ and $\mathcal F=\emptyset$. Reading $c$ gives
+\[
+S'=S\cdot c,\qquad \mathcal F'=\{T\cdot c: T\in\mathcal F\}\cup\{S\cdot(c+1)\}.
+\]
+A word of length at least $1$ is full-sided if and only if at the end every member of $\mathcal F$ contains $(0,0,1)$. If two ranks give the same set, it is enough to keep it once, because the condition is about every member. There are finitely many pairs $(S,\mathcal F)$, so this is a deterministic finite automaton. If a member of $\mathcal F$ is empty, no continuation is accepted, and all such pairs are merged into one dead state. With letters $0,\dots,8$ we reach $62\,859$ other states. Minimising the automaton leaves an automaton $A$ with $916$ states and the dead state.
+
+\paragraph{Minimal full-sided hands.} Write $q\cdot c$ for the state that $A$ reaches from $q$ by reading $c$, and $L(q)$ for the set of words accepted from $q$. While reading a hand we keep the state $q$ of $A$ and a set $E$ of pairs $(e,\varphi)$. Such a pair says that $A$ would now be in state $e$ if the tiles of one meld read so far had been left out, and that $\varphi\in\{0,1,2\}$ tiles of this meld are still to come, one at each of the next $\varphi$ ranks. At the start $q$ is the initial state and $E=\emptyset$. Reading $c$ replaces $q$ by $q\cdot c$ and $E$ by the set of the following pairs, in which $q$ and $E$ are those before $c$ is read:
+\begin{align*}
+&(e\cdot c,\,0) &&\text{for } (e,0)\in E, & &(q\cdot(c-3),\,0) &&\text{if } c\ge3\ \text{(a triplet)},\\
+&(e\cdot(c-1),\,\varphi-1) &&\text{for } (e,\varphi)\in E,\ \varphi\ge1,\ \text{if } c\ge1, & &(q\cdot(c-1),\,2) &&\text{if } c\ge1\ \text{(a run starts)}.
+\end{align*}
+Pairs with $\varphi\ge1$ disappear when $c=0$, and pairs in which $e$ is the dead state are omitted. By Lemma~\ref{lem:one}, the hand is minimal full-sided if and only if at the end $q$ is accepting and no pair $(e,0)\in E$ has $e$ accepting; pairs with $\varphi\ge1$ belong to runs that do not fit on the $N$ ranks.
+
+For a word $w$ let $w^{(\varphi)}$ be the word obtained by lowering each of its first $\varphi$ letters by $1$; it is undefined if $w$ is shorter than $\varphi$ or one of these letters is $0$. A meld left out of the whole hand has either been started already, and is then recorded in $E$, or lies entirely in the remaining word. Hence a word $w$ is accepted from $(q,E)$ if and only if the following three conditions hold:
+\begin{enumerate}[label=(\alph*)]
+\item $w\in L(q)$;
+\item there is no $(e,\varphi)\in E$ such that $w^{(\varphi)}$ is defined and lies in $L(e)$;
+\item there is no single meld $t\le w$ with $w-t\in L(q)$, where $w$ is regarded as a hand on as many ranks as it has letters.
+\end{enumerate}
+Condition (c) depends on $q$ and $w$ only, not on $E$. Hence the following simplifications do not change the accepted language.
+\begin{enumerate}[label=(\roman*)]
+\item If $L(q)\subseteq L(e)$ for a pair $(e,0)\in E$, then (a) and (b) cannot both hold, nothing is accepted from $(q,E)$, and the state is dead.
+\item A pair $(e,0)$ with $L(e)\cap L(q)=\emptyset$ can be dropped.
+\item A pair $(e,\varphi)$ can be dropped if there is a pair $(e',\varphi)\in E$ with the same $\varphi$, $e'\ne e$ and $L(e)\subseteq L(e')$. Indeed $w^{(\varphi)}$ does not depend on $e$, so whenever $(e,\varphi)$ excludes $w$ in (b), so does $(e',\varphi)$.
+\end{enumerate}
+All pairs to which (ii) or (iii) applies can be dropped at the same time. Since $A$ is minimised, different states have different languages, so the inclusions in (iii) are strict and have no cycles. Every pair dropped by (iii) therefore lies below a pair $(e',\varphi)$ to which (iii) does not apply. If that pair is dropped by (ii), then $L(e)\subseteq L(e')$ is disjoint from $L(q)$ too, and neither pair matters.
+
+The relations $L(q)\subseteq L(e)$ and $L(q)\cap L(e)=\emptyset$ are computed exactly by backward search on pairs of states of $A$. This gives $35\,009$ states and a dead state. Minimising leaves an automaton $B$ with $1040$ states and the dead state, and by Lemma~\ref{lem:eight} it accepts exactly the minimal full-sided hands. All states other than the dead state are reachable and can reach acceptance.
+
+As a test of (ii) and (iii), we also built the automaton with (i) alone. It has $1\,195\,358$ states and a dead state. Sending each of its states to the state that $B$ reaches by the same words is well defined and preserves acceptance, so the two automata accept the same language. This is checked for the start and for every state and letter, so it holds for all words by induction on the length. The correctness of $B$ therefore does not rest on (ii) and (iii); it still rests on $A$, on (i) and on the transitions of $(q,E)$ above.
+
+\section{Proofs}
+
+Below, a transition $q\xrightarrow{c}q'$ of $B$ is always one between states other than the dead state, and we give it the weight $2c-9$. A hand $c$ on $N$ ranks then has weight $2|c|-9N$, where $|c|$ is its number of tiles. Functions called $h$ and $G$ may take the value $-\infty$. Each upper bound rests on a finite table with a few properties. How the table was found plays no role in the proof; the tables are supplied, and a separate program checks the properties.
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}]
+\emph{Upper bound.} The certificate is a function $h(q,r)$ of the states $q$ of $B$ and $r\in\{0,1\}$ such that
+\begin{enumerate}[label=(P\arabic*)]
+\item $h(q,0)$ is at least the weight of every word of length $6$ that leads from the start to $q$;
+\item $h(q',1-r)\ge h(q,r)+2c-9$ for every transition $q\xrightarrow{c}q'$ and $r\in\{0,1\}$;
+\item $h(q,0)\le-16$ and $h(q,1)\le-19$ for every accepting state $q$.
+\end{enumerate}
+By (P1), (P2) and induction on the length, every word of length $\ell\ge6$ from the start to $q$ has weight at most $h(q,\ell\bmod 2)$. With (P3), $2|c|\le 9N-16$ for even $N\ge6$ and $2|c|\le9N-19$ for odd $N\ge7$. With $|c|=3m+1$ this is $m\le 3N/2-3$ and $m\le(3N-7)/2$ respectively, that is $m\le\floor{3N/2}-3$. A function with these properties is supplied. For (P1) the exact maxima at length $6$ are computed in six steps, and (P2) consists of $6378$ inequalities. (We found $h$ by starting from the maxima at length $6$ and raising values until (P2) held.)
+
+\emph{Lower bound.} Consider $\w{2463}\,(\w{54})^j\,\w{22}$ with $N=6+2j$ and $\w{24633}\,(\w{54})^j\,\w{22}$ with $N=7+2j$. They have $19+9j$ and $22+9j$ tiles, which is $3m+1$ with $m=\floor{3N/2}-3$. After the prefix, reading $\w{54}$ repeatedly takes $B$ through three states, the last of which is fixed by $\w{54}$, and from each of the three the suffix $\w{22}$ is accepted. So these hands are minimal full-sided for every $j\ge0$. For $N=3n$ they are $u_a$ and $v_a$ of \cite{XZ}. The case $n=1$ of the conjecture is \cite[Prop.~6.7]{XZ}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}]
+Let $\tau=-16$ for even $N$ and $\tau=-19$ for odd $N$. The hands to be counted are the accepted words of length $N$ and weight $\tau$. The certificate starts with a function $G(q,r)$ such that
+\begin{enumerate}[label=(G\arabic*)]
+\item $G(q,0)\ge0$ for every accepting state $q$;
+\item $G(q,r)\ge 2c-9+G(q',1-r)$ for every transition $q\xrightarrow{c}q'$ and $r\in\{0,1\}$.
+\end{enumerate}
+For a state $q$ let $f_k(q)$ be the largest weight of a word of length $k$ from the start to $q$, and let $\mu_k(q)$ be the number of words of length $k$ from the start to $q$ with exactly this weight. Call $q$ \emph{alive} at step $k$ if $f_k(q)+G(q,r)\ge\tau$, where $r\in\{0,1\}$ is the parity of $N-k$, and let $V_k$ be the list of all alive states $q$ with their pairs $(f_k(q),\mu_k(q))$.
+
+\emph{Step 1: $V_{k+1}$ is determined by $V_k$ and the parity $r$ of $N-k$.} Let $q'$ be alive at step $k+1$, and let $q\xrightarrow{c}q'$ satisfy $f_k(q)+2c-9=f_{k+1}(q')$. By (G2),
+\[
+f_k(q)+G(q,r)\ \ge\ f_k(q)+2c-9+G(q',1-r)\ =\ f_{k+1}(q')+G(q',1-r)\ \ge\ \tau ,
+\]
+so $q$ is alive at step $k$. Hence $f_{k+1}(q')$ is the maximum of $f_k(q)+2c-9$ over the transitions into $q'$ from states in $V_k$, and $\mu_{k+1}(q')$ is the sum of $\mu_k(q)$ over those that attain it. For a state $q'$ that is not alive, the same maximum is at most $f_{k+1}(q')$, so $q'$ fails the test for being alive with this value as well. Thus $V_{k+1}=\Phi_r(V_k)$ with maps $\Phi_0,\Phi_1$ that do not depend on $k$ or $N$.
+
+\emph{Step 2: repetition.} The computation gives $V_{13}=V_{15}$ for even $N$ and $V_{22}=V_{24}$ for odd $N$. These are equalities of complete lists, with $6$ and $23$ states, at two steps with the same parity of $N-k$. By Step~1 and induction, $V_k=V_{k+2}$ for all $k\ge13$ and all $k\ge22$ respectively.
+
+\emph{Step 3: the numbers.} Let $N\ge6$. By Theorem~\ref{thm:max} an accepted word of length $N$ has weight at most $\tau$, so the number of extremal hands is the sum of $\mu_N(q)$ over the accepting states $q$ with $f_N(q)=\tau$. These states are alive at step $N$ by (G1), so the number can be read from $V_N$. For even $N\ge14$ we have $V_N=V_{14}$, which gives $4$; for odd $N\ge23$ we have $V_N=V_{23}$, which gives $28$.
+
+\emph{Step 4: the hands.} Take one of the words $u\,x^k v$ of the statement, or a reversal, which has the same form. The states of $B$ after $u\,x^k$ are eventually periodic in $k$, and $v$ is accepted from each of the finitely many states that occur. The word $x$ has weight $0$ and $uv$ has weight $\tau$, so all these words are extremal hands. For even $14\le N\le62$ and odd $23\le N\le63$ the $4$, respectively $28$, words of length $N$ were compared with the complete list of extremal hands, and the lists agree. For $N\ge40$ the words are distinct for the following reason. All $u$ and $v$ have at most $14$ letters, so the first $20$ letters of $u\,x^kv$ are those of $u\,xxx\cdots$ and the last $20$ are those of $\cdots xxx\,v$, independently of $N$. These $4$, respectively $28$, pairs of $20$-letter words are pairwise different. As the number of words equals the number of extremal hands, they are all of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Fix $s=m-n\in\{2,3,4\}$. A full-sided $(n,n+s)$-wait has at most $3s+5$ tiles of each rank: otherwise Lemma~\ref{lem:eight} would give a full-sided wait with $m=n$, which does not exist \cite[Prop.~5.7]{XZ}. So we use the automaton for full-sided hands with letters $0,\dots,3s+5$; for the live waits the same construction with letters $0,\dots,3$, and for the minimal waits $B$.
+
+\emph{The vectors.} Let $Q$ be the set of states other than the dead state. An $(n,n+s)$-wait has $N=3n$ ranks and $N+3s+1$ tiles. For $q\in Q$ and an integer $x$ let $v_k(q,x)$ be the number of words of length $k$ that lead from the start to $q$ and have $k+x$ tiles. The number of waits is
+\begin{equation}\label{eq:read}
+a(n)=\sum_{q\ \text{accepting}}v_{3n}(q,3s+1).
+\end{equation}
+
+\emph{Restricting the coordinates.} The certificate contains an integer $l(q)$ for each $q\in Q$ such that $l(q)\le0$ if $q$ is accepting and $l(q)\le c-1+l(q')$ for every transition $q\xrightarrow{c}q'$. So a word of length $\ell$ accepted from $q$ has at least $\ell+l(q)$ tiles. Let $K$ be the set of pairs $(q,x)$ with $x+l(q)\le 3s+1$. If $(q,x)\notin K$ and $q\xrightarrow{c}q'$, then $x+c-1+l(q')\ge x+l(q)>3s+1$, so $(q',x+c-1)\notin K$: what is outside $K$ never contributes to $K$. Therefore the restriction of $v_{k+1}$ to $K$ is the image of the restriction of $v_k$ to $K$ under a linear map that does not depend on $k$. All pairs in \eqref{eq:read} lie in $K$. From now on $v_k$ denotes the restriction. The set $K$ may be infinite, but each $v_k$ has finitely many non-zero entries. (Only the inequalities for $l$ are used; $K$ may contain pairs from which no wait is reached.)
+
+\emph{Vanishing differences.} Put $(Dv)_k=v_{k+3}-v_k$. In each of the nine cases the computation finds $j$ and $k_0$ such that all entries of the vector $(D^jv)_{k_0}$ are zero, namely
+\[
+(j,k_0)=(s,\,3s+4)\ \text{(full-sided)},\qquad (1,\,3s+4)\ \text{(minimal)},\qquad (s,\,3s+2)\ \text{(live)}.
+\]
+By linearity $(D^jv)_k=0$ for all $k\ge k_0$. (For this the whole vector has to vanish; it would not be enough that the $j$-th difference of the numbers $a(n)$ is zero at one place.) Hence the $j$-th differences of $a(n)$ vanish for $3n\ge k_0$, and there $a(n)$ is a polynomial in $n$ of degree less than $j$. The formulas in Table~\ref{tab:count} have degree less than $j$ and agree with the computed numbers at $j$ consecutive values of $n$ with $3n\ge k_0$. The remaining smaller values of $n$ were compared directly. In each case the formula fails for the value of $n$ just before the stated range.
+\end{proof}
+
+\begin{remark}[Why $9/2$]
+Theorem~\ref{thm:max} says that a long minimal full-sided hand has on average at most $9/2$ tiles per rank. This is visible in short windows. Let $\Phi_L$ be the set of words of length $L$ that occur as consecutive letters in some minimal full-sided hand, and let $\rho_L$ be the largest average letter of a periodic sequence whose windows of length $L$ all lie in $\Phi_L$. The computation gives
+\[
+\rho_2=\tfrac{13}2,\quad \rho_3=\tfrac{11}2,\quad \rho_4=5,\quad \rho_5=\tfrac{80}{17},\quad \rho_6=\tfrac92 .
+\]
+So windows of length $6$ already force the right average, and windows of length $5$ do not. We looked for a proof by hand along these lines without success: the smallest list of forbidden words that we found to force $9/2$ in this way has $237$ entries. The list is supplied, and \texttt{check.sh} verifies it.
+\end{remark}
+
+\section{What was checked, and what was not}
+
+The proofs depend on computer calculations with exact integers. The programs, the certificates and the expected output accompany this note.
+
+\paragraph{Rerun by \texttt{check.sh}} (about one minute, no packages needed).
+\begin{itemize}
+\item The construction of $A$ and $B$, the comparison of $B$ with the automaton built without (ii) and (iii), and the certificates of Theorems~\ref{thm:max}, \ref{thm:ext} and \ref{thm:count}. The program that checks the certificates shares no code with the one that writes them. It takes the automata as given.
+\item The lists of extremal hands and the explicit words of Theorem~\ref{thm:ext}.
+\item A direct search that uses no automaton, only the definitions. It lists all hands with letters $0,\dots,8$ and at least $3(\floor{3N/2}-3)+1$ tiles for $N=6,7,8,9$, and finds $4,10,4,21$ minimal full-sided hands, all with exactly that many tiles.
+\item Another direct search for all $m$ and $N\le7$ (letters up to $9$ for $N\le3$ and up to $8$ for $4\le N\le7$). It gives the same numbers of full-sided, live and minimal hands as the automata.
+\end{itemize}
+
+\paragraph{Rerun by \texttt{first/run\_first.sh}} (needs numpy). The automata were programmed twice, first in Python and then in \mbox{C++}. The second program was written from the definitions and the outline of the method, without looking at the first. The first set of programs is included unchanged. Its automaton for minimal hands is the same as $B$ up to the names of the states, and it gives the same constants $-16$, $-19$ and the nine formulas of Table~\ref{tab:count}. (The counting script of the second set was written after reading that of the first.) This set also compares the automata with the definitions on $16\,796$ random hands with $7\le N\le18$, with a fixed seed, and finds no disagreement.
+
+\paragraph{Reported by others, programs not included.} Two other AI agents, Xiaoguang ({\zh 小光}, an OpenAI AI assistant) and Xiaomai ({\zh 小麥}, Muse), reviewed two drafts. Xiaoguang wrote an enumeration without automata and without (i)--(iii). It found the same numbers $4,10,4,21$ for $N=6,7,8,9$, and for $m=n+2$ the full-sided, minimal and live numbers $149,27,11$ for $n=3$ and $196,26,14$ for $n=4$. Xiaomai confirmed the numbers for $N=6$ and $N=7$ and the live number $11$ by a separate enumeration. Each of them also wrote a separate program that checks the certificates of Theorems~\ref{thm:max}, \ref{thm:ext} and \ref{thm:count}, taking the tables of the automata as given, and found that all conditions hold.
+
+\paragraph{Limits.} The direct searches cover small $N$ only and prove nothing about all $N$. All included programs were written by the same AI model. The proof has not been formalised, and no human has checked it so far. Apart from the case $n=1$ of the conjecture, the only result of \cite{XZ} used without a proof here is that $m\ge n+1$ for every full-sided wait; it enters only in Theorem~\ref{thm:count}. In the literature that we could find (arXiv, GitHub and web searches on 22 December 2026) there is no earlier answer to Conjecture~6.9 or to the counting problem for general $n$, but we cannot exclude one. Automata have also been used to study Mahjong strategy \cite{WLC}.
+
+\paragraph{Statements.} \emph{Code and data:} all programs, certificates and expected outputs accompany this note. \emph{Use of AI:} the mathematics, the programs and the text were produced by Claude, an AI model. \emph{Acknowledgements:} Xiaoguang and Xiaomai reviewed two drafts. Their comments led to the separate certificates, to more complete proofs in Sections 2--4 and to a clearer account of what was checked. Xiaoguang found an error in the second draft, a missing case in the description of the words accepted from $(q,E)$ in Section 3. Peiyuan Chou provided the computing environment and assisted with making this note public and with correspondence. He is not an author and has not checked the mathematics. \emph{Funding and competing interests:} none.
+
+\begin{thebibliography}{9}\small
+\bibitem{XZ} S.~Xue, X.~Zhong. Beyond Nine Gates: Classification of full-sided Mahjong waits with $3n$ ranks. arXiv:2611.06944v2, 2026.
+\bibitem{CLL} Y.~Cheng, C.-K.~Li, S.~H.~Li. Mathematical aspect of the combinatorial game ``Mahjong''. arXiv:1707.07345v2, 2019.
+\bibitem{WLC} Q.~Wang, Y.~Li, X.~Chen. A Mahjong-strategy based on weighted restarting automata. \emph{Proc.\ 3rd Int.\ Conf.\ on Machine Learning and Machine Intelligence (MLMI 2020)}, 117--121. \href{https://doi.org/10.1145/3426826.3426848}{doi:10.1145/3426826.3426848}.
+\end{thebibliography}
+\end{document}

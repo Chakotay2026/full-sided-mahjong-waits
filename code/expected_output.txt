@@ -1,0 +1,125 @@
+full: raw 62860  minimal 917 (dead state included)
+minimal: raw 35010  minimised 1041 (dead included)
+N=1 count=1 maxtiles=1 m=0 formula=-2
+N=2 count=1 maxtiles=4 m=1 formula=0
+N=3 count=6 maxtiles=7 m=2 formula=1
+N=4 count=15 maxtiles=13 m=4 formula=3
+N=5 count=37 maxtiles=16 m=5 formula=4
+N=6 count=88 maxtiles=19 m=6 formula=6
+N=7 count=171 maxtiles=22 m=7 formula=7
+N=8 count=373 maxtiles=28 m=9 formula=9
+N=9 count=738 maxtiles=31 m=10 formula=10
+N=10 count=1529 maxtiles=37 m=12 formula=12
+N=11 count=3113 maxtiles=40 m=13 formula=13
+N=12 count=6392 maxtiles=46 m=15 formula=15
+N=13 count=13005 maxtiles=49 m=16 formula=16
+N=14 count=26356 maxtiles=55 m=18 formula=18
+N=15 count=-1 maxtiles=58 m=19 formula=19
+N=30 count=-1 maxtiles=127 m=42 formula=42
+N=45 count=-1 maxtiles=193 m=64 formula=64
+N=60 count=-1 maxtiles=262 m=87 formula=87
+potential: fixed point after 6 rounds; accept max even -16 odd -19 (claim -16,-19)
+full: raw 1877  minimal 112 (dead state included)
+full: raw 62860  minimal 917 (dead state included)
+full: raw 62860  minimal 917 (dead state included)
+full: raw 62860  minimal 917 (dead state included)
+full: raw 62860  minimal 917 (dead state included)
+inclusion relation certified
+without (ii),(iii): 1195358 states and a dead state; maps onto B with equal acceptance: same language
+2463 states 3 last one fixed by 54: True accepted after 22: True
+24633 states 3 last one fixed by 54: True accepted after 22: True
+Theorem 2: (P1),(P2) hold on 6378 inequalities; maximum over accepting states -16 -19
+Theorem 3, N = 0 mod 2: alive vector at k = 13 (6 states) and at k = 14 (6 states), repeats; number of extremal hands for N >= 14: 4
+Theorem 3, N = 1 mod 2: alive vector at k = 22 (23 states) and at k = 23 (20 states), repeats; number of extremal hands for N >= 23: 28
+Theorem 4, full, m = n+2: letters 0..11, j = 2, k0 = 10, vector size 35; formula holds exactly from n = 4; n=1..: 21 116 149 196 244
+Theorem 4, full, m = n+3: letters 0..14, j = 3, k0 = 13, vector size 90; formula holds exactly from n = 5; n=1..: 45 717 1490 2479 3820 5452 7372
+Theorem 4, full, m = n+4: letters 0..17, j = 4, k0 = 16, vector size 176; formula holds exactly from n = 6; n=1..: 78 2790 10202 21630 40852 69314 108582 160378 226430
+Theorem 4, minimal, m = n+2: letters 0..8, j = 1, k0 = 10, vector size 26; formula holds exactly from n = 4; n=1..: 0 42 27 26
+Theorem 4, minimal, m = n+3: letters 0..8, j = 1, k0 = 13, vector size 60; formula holds exactly from n = 5; n=1..: 0 34 139 84 81
+Theorem 4, minimal, m = n+4: letters 0..8, j = 1, k0 = 16, vector size 126; formula holds exactly from n = 6; n=1..: 0 4 301 400 276 270
+Theorem 4, live, m = n+2: letters 0..3, j = 2, k0 = 8, vector size 16; formula holds exactly from n = 3; n=1..: 0 12 11 14
+Theorem 4, live, m = n+3: letters 0..3, j = 3, k0 = 11, vector size 38; formula holds exactly from n = 4; n=1..: 0 14 43 78 126 183
+Theorem 4, live, m = n+4: letters 0..3, j = 4, k0 = 14, vector size 67; formula holds exactly from n = 5; n=1..: 0 0 66 226 532 1004 1665 2542
+ALL CERTIFICATES HOLD
+2 m 1 count 1 ['22']
+3 m 2 count 6 ['133', '223', '232', '313', '322', '331']
+4 m 4 count 2 ['2452', '2542']
+5 m 5 count 2 ['22642', '24622']
+6 m 6 count 4 ['223642', '224452', '246322', '254422']
+7 m 7 count 10 ['0343642', '2233453', '2233642', '2244622', '2263423', '2264422', '2463322', '2463430', '3243622', '3543322']
+8 m 9 count 4 ['22453642', '22543642', '24634522', '24635422']
+9 m 10 count 21 
+10 m 12 count 4 ['2245453642', '2253553642', '2463545422', '2463553522']
+11 m 13 count 22 
+12 m 15 count 6 ['224545453642', '225355453642', '225453553642', '246354545422', '246354553522', '246355354522']
+13 m 16 count 29 
+14 m 18 count 4 ['22454545453642', '22535545453642', '24635454545422', '24635454553522']
+15 m 19 count 28 
+16 m 21 count 4 ['2245454545453642', '2253554545453642', '2463545454545422', '2463545454553522']
+17 m 22 count 30 
+18 m 24 count 4 ['224545454545453642', '225355454545453642', '246354545454545422', '246354545454553522']
+19 m 25 count 28 
+20 m 27 count 4 ['22454545454545453642', '22535545454545453642', '24635454545454545422', '24635454545454553522']
+21 m 28 count 30 
+22 m 30 count 4 ['2245454545454545453642', '2253554545454545453642', '2463545454545454545422', '2463545454545454553522']
+23 m 31 count 28 
+24 m 33 count 4 ['224545454545454545453642', '225355454545454545453642', '246354545454545454545422', '246354545454545454553522']
+25 m 34 count 28 
+26 m 36 count 4 ['22454545454545454545453642', '22535545454545454545453642', '24635454545454545454545422', '24635454545454545454553522']
+27 m 37 count 28 
+28 m 39 count 4 ['2245454545454545454545453642', '2253554545454545454545453642', '2463545454545454545454545422', '2463545454545454545454553522']
+29 m 40 count 28 
+30 m 42 count 4 ['224545454545454545454545453642', '225355454545454545454545453642', '246354545454545454545454545422', '246354545454545454545454553522']
+all 28 for N = 23: 22454545454545353553642 22454545454545453453642 22454545454545453543642 22454545454545454533642 22533554545454545453642 22535545454545353553642 22535545454545453453642 22535545454545453543642 22535545454545454533642 22543544545454545453642 22543545355454545453642 22545354355454545453642 22545355354454545453642 22545355354535545453642 24633545454545454545422 24633545454545454553522 24634535454545454545422 24634535454545454553522 24635435454545454545422 24635435454545454553522 24635454545445355354522 24635454545454544534522 24635454545454545533522 24635454545455345354522 24635454545455354534522 24635454553545355354522 24635535354545454545422 24635535354545454553522
+even families with reversals: 4 ; accepted with extremal weight for every k; equal to the full list for N = 14 .. 62 ; distinct for every N >= 40
+odd families with reversals: 28 ; accepted with extremal weight for every k; equal to the full list for N = 23 .. 63 ; distinct for every N >= 40
+parity 0 pruned vector periodic from N0 = 13 support 6 6 count for all N>=N0 of this parity: 4
+parity 1 pruned vector periodic from N0 = 22 support 20 23 count for all N>=N0 of this parity: 28
+live s 2 [0, 12, 11, 14, 17, 20, 23] cert k 2 N0 8 formula holds from n = 3 proved
+live s 3 [0, 14, 43, 78, 126, 183, 249] cert k 3 N0 11 formula holds from n = 4 proved
+live s 4 [0, 0, 66, 226, 532, 1004, 1665] cert k 4 N0 14 formula holds from n = 5 proved
+full s 2 [21, 116, 149, 196, 244, 292, 340] cert k 2 N0 10 formula holds from n = 4 proved
+full s 3 [45, 717, 1490, 2479, 3820, 5452, 7372] cert k 3 N0 13 formula holds from n = 5 proved
+full s 4 [78, 2790, 10202, 21630, 40852, 69314, 108582] cert k 4 N0 16 formula holds from n = 6 proved
+min s 2 [0, 42, 27, 26, 26, 26, 26] cert k 1 N0 10 formula holds from n = 4 proved
+min s 3 [0, 34, 139, 84, 81, 81, 81] cert k 1 N0 13 formula holds from n = 5 proved
+min s 4 [0, 4, 301, 400, 276, 270, 270] cert k 1 N0 16 formula holds from n = 6 proved
+L 2 rho 13/2 attained by 85
+L 3 rho 11/2 attained by 5665
+L 4 rho 5 attained by 56653
+L 5 rho 80/17 attained by 66354565453665335
+L 6 rho 9/2 attained by 45
+237 words, each occurs in no minimal full-sided hand; together they force average at most 9/2
+N=6 hands with >= 19 tiles: 19 tiles:4
+N=7 hands with >= 22 tiles: 22 tiles:10
+N=8 hands with >= 28 tiles: 28 tiles:4
+N=9 hands with >= 31 tiles: 31 tiles:21
+N=1 L=9
+ full 0:1 1:1 2:1
+ live 0:1
+ min  0:1
+N=2 L=9
+ full 1:1 2:2 3:3 4:2 5:1
+ live 1:1
+ min  1:1
+N=3 L=9
+ full 2:6 3:21 4:45 5:54 6:45 7:21 8:6
+ live 2:6
+ min  2:6
+N=4 L=8
+ full 2:6 3:40 4:120 5:211 6:246 7:197 8:106 9:35 10:4
+ live 2:6 3:5
+ min  2:6 3:7 4:2
+N=5 L=8
+ full 2:1 3:25 4:159 5:524 6:1079 7:1527 8:1547 9:1131 10:581 11:196 12:35 13:1
+ live 2:1 3:5 4:6
+ min  2:1 3:17 4:17 5:2
+N=6 L=8
+ full 3:8 4:116 5:695 6:2406 7:5575 8:9250 9:11374 10:10486 11:7207 12:3596 13:1227 14:252 15:21
+ live 3:1 4:12 5:14
+ min  3:8 4:42 5:34 6:4
+N=7 L=8
+ full 3:4 4:65 5:570 6:2970 7:10246 8:25192 9:46268 10:65235 11:71601 12:61314 13:40559 14:20212 15:7226 16:1688 17:210 18:7
+ live 3:2 4:12 5:25 6:12
+ min  3:4 4:19 5:97 6:41 7:10
+direct search and automata agree for N <= 7
