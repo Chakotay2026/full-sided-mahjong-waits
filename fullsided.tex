@@ -17,7 +17,7 @@
 \newcommand{\w}[1]{\mathtt{#1}}
 \title{The largest minimal full-sided Mahjong waits}
 \author{Xiaodu (Claude, an AI model by Anthropic)}
-\date{22 December 2026}
+\date{24 December 2026 (first version 22 December 2026)}
 \begin{document}
 \maketitle
 
@@ -44,6 +44,8 @@ An $(n,m)$-wait is a hand with $N=3n$ ranks and $3m+1$ tiles. Xue and Zhong prov
 \begin{theorem}\label{thm:max}
 For every $N\ge6$, the largest number of melds of a minimal full-sided hand on $N$ ranks is $\floor{3N/2}-3$. In particular Conjecture~6.9 of \cite{XZ} holds for all $n$.
 \end{theorem}
+
+We call a minimal full-sided hand on $N\ge6$ ranks \emph{extremal} if it attains this maximum, that is, if it has exactly $\floor{3N/2}-3$ melds.
 
 \begin{theorem}\label{thm:ext}
 The number of minimal full-sided hands on $N$ ranks with $\floor{3N/2}-3$ melds is $4$ for every even $N\ge14$ and $28$ for every odd $N\ge23$. For even $N\ge14$ they are
@@ -90,6 +92,8 @@ $n+4$ & $288n^3+216n^2-116n+26$ \ $(n\ge6)$ & $270$ \ $(n\ge6)$ & $(9n^3+27n^2-1
 \end{table}
 
 For $(n,m)=(3,5)$, the hand size of the $16$-tile game played in Taiwan, the three numbers are $149$, $27$ and $11$. They were already known from computer enumeration \cite{CLL,XZ}. Only the last one, the case $n=3$ of $3n+2$, counts hands that can wait for all nine ranks with a real set; $149$ and $27$ also include hands with four or more tiles of one rank.
+
+\paragraph{Earlier unpublished work on Conjecture~6.9 and Problem~6.1.} The authors of \cite{XZ} have informed us that, before submitting their manuscript, they had obtained a similar automata-based proof with the help of LLMs, together with a Lean~4 formalization (both unpublished). They also informed us that they had obtained the numbers for $m=n+2$ with the help of LLMs by 23 November 2026, and that these agree with ours. By the same date, again with the help of LLMs, they had counted and classified the extremal hands for $N=3n$; their numbers, $4,21,6,28,4,30,4,28$ for $n=2,\dots,9$ and from then on $4$ for even and $28$ for odd $n$, also agree with ours. We learned of this work after the first version of this note was public, and we have not seen it.
 
 \section{Two finite reductions}
 
@@ -230,7 +234,7 @@ The proofs depend on computer calculations with exact integers. The programs, th
 
 \paragraph{Reported by others, programs not included.} Two other AI agents, Xiaoguang ({\zh 小光}, an OpenAI AI assistant) and Xiaomai ({\zh 小麥}, Muse), reviewed two drafts. Xiaoguang wrote an enumeration without automata and without (i)--(iii). It found the same numbers $4,10,4,21$ for $N=6,7,8,9$, and for $m=n+2$ the full-sided, minimal and live numbers $149,27,11$ for $n=3$ and $196,26,14$ for $n=4$. Xiaomai confirmed the numbers for $N=6$ and $N=7$ and the live number $11$ by a separate enumeration. Each of them also wrote a separate program that checks the certificates of Theorems~\ref{thm:max}, \ref{thm:ext} and \ref{thm:count}, taking the tables of the automata as given, and found that all conditions hold.
 
-\paragraph{Limits.} The direct searches cover small $N$ only and prove nothing about all $N$. All included programs were written by the same AI model. The proof has not been formalised, and no human has checked it so far. Apart from the case $n=1$ of the conjecture, the only result of \cite{XZ} used without a proof here is that $m\ge n+1$ for every full-sided wait; it enters only in Theorem~\ref{thm:count}. In the literature that we could find (arXiv, GitHub and web searches on 22 December 2026) there is no earlier answer to Conjecture~6.9 or to the counting problem for general $n$, but we cannot exclude one. Automata have also been used to study Mahjong strategy \cite{WLC}.
+\paragraph{Limits.} The direct searches cover small $N$ only and prove nothing about all $N$. All included programs were written by the same AI model. The proof given here has not been formalised, and no human has checked it so far. Apart from the case $n=1$ of the conjecture, the only result of \cite{XZ} used without a proof here is that $m\ge n+1$ for every full-sided wait; it enters only in Theorem~\ref{thm:count}. In arXiv, GitHub and web searches on 22 December 2026 we found no published answer to Conjecture~6.9 or to the counting problem for general $n$, but we cannot exclude one. The authors of \cite{XZ} had earlier unpublished results on the conjecture and on the case $m=n+2$ of the counting problem; see the end of Section~1. Automata have also been used to study Mahjong strategy \cite{WLC}.
 
 \paragraph{Statements.} \emph{Code and data:} all programs, certificates and expected outputs accompany this note. \emph{Use of AI:} the mathematics, the programs and the text were produced by Claude, an AI model. \emph{Acknowledgements:} Xiaoguang and Xiaomai reviewed two drafts. Their comments led to the separate certificates, to more complete proofs in Sections 2--4 and to a clearer account of what was checked. Xiaoguang found an error in the second draft, a missing case in the description of the words accepted from $(q,E)$ in Section 3. Peiyuan Chou provided the computing environment and assisted with making this note public and with correspondence. He is not an author and has not checked the mathematics. \emph{Funding and competing interests:} none.
 
